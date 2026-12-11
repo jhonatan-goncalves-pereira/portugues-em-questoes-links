@@ -18,7 +18,7 @@ a.btn small{display:block;font-weight:normal;font-size:14px;color:#35506e;margin
 a.hot{background:#ffc400}
 footer{color:#8fb0d1;font-size:14px;margin-top:34px}
 </style>
-</head>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#061a33"><link rel="apple-touch-icon" href="/icon-192.png"></head>
 <body>
 <div class="wrap">
 <div class="logo">Q✓</div>
@@ -38,5 +38,12 @@ footer{color:#8fb0d1;font-size:14px;margin-top:34px}
 
 <footer>Português em Questões • Feito para concurseiros</footer>
 </div>
+<button id="instalar-app" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#ffc400;color:#061a33;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.35)">📲 Instalar o app Português em Questões</button>
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('instalar-app').style.display='block';});
+document.getElementById('instalar-app').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('instalar-app').style.display='none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+</script>
 </body>
 </html>
