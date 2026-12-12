@@ -8,7 +8,6 @@
 <meta property="og:title" content="Português em Questões — Links oficiais">
 <meta property="og:description" content="Jogue o quiz grátis, baixe o e-book gratuito e gabarite Língua Portuguesa.">
 <meta property="og:type" content="website">
-<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#061a33">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <style>
@@ -63,8 +62,8 @@ h1 .amarelo{color:#ffc400}
 .redes .desc{font-size:12.8px;padding-right:24px}
 footer{color:#8fb0d1;font-size:13.5px;line-height:1.6;margin-top:36px}
 footer b{color:#ffd94d}
-#instalar-app{display:none;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;max-width:488px;margin:0 auto;background:linear-gradient(145deg,#ffd94d,#ffc400);color:#061a33;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.42);cursor:pointer;font-family:inherit}
-#instalar-app:active{transform:scale(.98)}
+#abrir-app{display:block;text-align:center;text-decoration:none;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;max-width:488px;margin:0 auto;background:linear-gradient(145deg,#ffd94d,#ffc400);color:#061a33;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.42);cursor:pointer;font-family:inherit}
+#abrir-app:active{transform:scale(.98)}
 @media(max-width:370px){.wrap{padding-left:14px;padding-right:14px}.card{gap:12px;padding:16px 14px}.icone{flex-basis:50px;width:50px;height:50px}.titulo{font-size:16.5px}.redes{grid-template-columns:1fr 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -146,82 +145,11 @@ footer b{color:#ffd94d}
 
 <footer>Português em Questões • Feito para concurseiros<br><b>@portugues.em.questoes</b></footer>
 </main>
-<button id="instalar-app" type="button">Instalar o app Português em Questões</button>
+<a id="abrir-app" href="https://portugues-em-questoes-site.vercel.app/quiz.html">Abrir o app grátis</a>
 <script>
-/* ---------- PWA: instalar uma vez + atualizar sozinho ---------- */
-var deferredPrompt=null;
-var btnInstalar=document.getElementById('instalar-app');
-function appEmModoStandalone(){
-  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||
-    window.navigator.standalone===true||
-    (document.referrer&&document.referrer.indexOf('android-app://')===0);
-}
-function appJaInstalado(){
-  try{return appEmModoStandalone()||localStorage.getItem('peq_app_instalado')==='1';}catch(e){return appEmModoStandalone();}
-}
-function esconderBotaoInstalar(){if(btnInstalar)btnInstalar.style.display='none';}
-function registrarEscolhaInstalacao(choice){
-  esconderBotaoInstalar();
-  try{
-    if(choice&&choice.outcome==='accepted')localStorage.setItem('peq_app_instalado','1');
-    else localStorage.setItem('peq_instalar_dispensado_em',String(Date.now()));
-  }catch(e){}
-}
-function instalacaoDispensadaRecentemente(){
-  try{
-    var t=Number(localStorage.getItem('peq_instalar_dispensado_em')||0);
-    return t>0&&(Date.now()-t)<30*24*60*60*1000;
-  }catch(e){return false;}
-}
-if(appJaInstalado()){
-  esconderBotaoInstalar();
-  try{localStorage.setItem('peq_app_instalado','1');}catch(e){}
-}
-if(navigator.getInstalledRelatedApps){
-  navigator.getInstalledRelatedApps().then(function(apps){
-    if(apps&&apps.length){try{localStorage.setItem('peq_app_instalado','1');}catch(e){}esconderBotaoInstalar();}
-  }).catch(function(){});
-}
-window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault();
-  if(appJaInstalado()||instalacaoDispensadaRecentemente()){esconderBotaoInstalar();return;}
-  deferredPrompt=e;
-  if(btnInstalar)btnInstalar.style.display='block';
-});
-if(btnInstalar)btnInstalar.addEventListener('click',function(){
-  if(appJaInstalado()){esconderBotaoInstalar();return}
-  if(!deferredPrompt)return;
-  var p=deferredPrompt;deferredPrompt=null;esconderBotaoInstalar();
-  p.prompt();
-  p.userChoice.then(function(c){registrarEscolhaInstalacao(c);});
-});
-window.addEventListener('appinstalled',function(){
-  deferredPrompt=null;
-  try{localStorage.setItem('peq_app_instalado','1');}catch(e){}
-  esconderBotaoInstalar();
-});
-if('serviceWorker' in navigator){
-  var tinhaControlador=!!navigator.serviceWorker.controller;
-  var recarregando=false;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    // Primeira instalação não recarrega; atualização recarrega uma vez só.
-    if(!tinhaControlador||recarregando)return;
-    try{
-      var ultimo=Number(sessionStorage.getItem('peq_sw_reload_em')||0);
-      if(Date.now()-ultimo<15000)return;
-      sessionStorage.setItem('peq_sw_reload_em',String(Date.now()));
-    }catch(e){}
-    recarregando=true;
-    window.location.reload();
-  });
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(reg){
-    reg.update().catch(function(){});
-    document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='visible')reg.update().catch(function(){});
-    });
-    window.addEventListener('pageshow',function(){reg.update().catch(function(){});});
-  }).catch(function(){});
-}
+/* App oficial único: este domínio não é instalável. Limpa service workers antigos. */
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
 </script>
 </body>
 </html>
