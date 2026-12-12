@@ -2,47 +2,151 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Português em Questões | Links oficiais</title>
-<meta name="description" content="Questão comentada todo dia. E-book, aulas, quizzes grátis e materiais de Português para concursos, ENEM e vestibular.">
+<meta name="description" content="Questão comentada todo dia. App quiz grátis, e-book grátis, Plano Gabarite, aulas e materiais de Português para concursos, ENEM e vestibular.">
+<meta property="og:title" content="Português em Questões — Links oficiais">
+<meta property="og:description" content="Jogue o quiz grátis, baixe o e-book gratuito e gabarite Língua Portuguesa.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#061a33">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:linear-gradient(180deg,#061a33,#0b2a52);color:#fff;min-height:100vh}
-.wrap{max-width:560px;margin:0 auto;padding:44px 20px 60px;text-align:center}
-.logo{width:110px;height:110px;border-radius:50%;background:#ffc400;color:#061a33;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:bold;margin:0 auto 18px;border:5px solid #fff}
-h1{font-size:30px;line-height:1.2}
-.handle{color:#ffc400;font-weight:bold;margin:6px 0 12px}
-.sub{color:#dbe7f5;margin-bottom:30px}
-a.btn{display:block;background:#fff;color:#061a33;text-decoration:none;font-weight:bold;font-size:18px;padding:18px 20px;border-radius:16px;margin:14px 0;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-a.btn small{display:block;font-weight:normal;font-size:14px;color:#35506e;margin-top:4px}
-a.hot{background:#ffc400}
-footer{color:#8fb0d1;font-size:14px;margin-top:34px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:#061a33}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(720px 460px at 85% -8%,rgba(255,196,0,.28),transparent 60%),radial-gradient(640px 520px at -15% 22%,rgba(38,110,200,.45),transparent 62%),linear-gradient(180deg,#061a33 0%,#0b2a52 55%,#061a33 100%)}
+.bg::after{content:"Q";position:absolute;right:-38px;top:34px;font-size:300px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);transform:rotate(10deg)}
+.wrap{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));text-align:center}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes brilho{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+.hero{animation:sobe .6s ease both}
+.logo{position:relative;width:112px;height:112px;margin:0 auto 18px;border-radius:32px;background:linear-gradient(145deg,#ffd94d,#ffc400 55%,#f5a800);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 42px rgba(255,196,0,.32),inset 0 2px 0 rgba(255,255,255,.55);animation:flutua 4.5s ease-in-out infinite}
+.logo svg{width:66px;height:66px}
+.logo::after{content:"";position:absolute;right:-7px;bottom:-7px;width:34px;height:34px;border-radius:50%;background:#2ecc71;border:4px solid #0b2a52;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+h1{font-size:clamp(29px,7.4vw,38px);line-height:1.12;letter-spacing:-.5px;text-wrap:balance}
+h1 .amarelo{color:#ffc400}
+.handle{display:inline-block;margin:12px 0 14px;padding:6px 14px;border:1px solid rgba(255,196,0,.45);border-radius:999px;color:#ffd94d;font-weight:700;font-size:14px;background:rgba(255,196,0,.09)}
+.sub{color:#dbe7f5;font-size:16.5px;line-height:1.55;max-width:430px;margin:0 auto 8px}
+.sub b{color:#fff}
+.provas{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 26px}
+.provas span{font-size:12.5px;font-weight:700;color:#cfe2f6;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);padding:7px 11px;border-radius:999px}
+.secao{text-align:left;font-size:12px;font-weight:800;letter-spacing:2.2px;color:#8fb0d1;margin:26px 4px 12px;text-transform:uppercase}
+.card{position:relative;display:flex;align-items:center;gap:15px;text-align:left;text-decoration:none;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;margin:12px 0;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.28);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;animation:sobe .55s ease both;overflow:hidden}
+.card:active{transform:scale(.98)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:rgba(255,196,0,.65);box-shadow:0 20px 38px rgba(0,0,0,.36)}}
+.icone{flex:0 0 56px;width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,196,0,.15);color:#ffc400}
+.icone svg{width:29px;height:29px}
+.textos{flex:1;min-width:0}
+.titulo{display:block;font-size:17.5px;font-weight:800;line-height:1.25}
+.desc{display:block;margin-top:4px;font-size:13.8px;line-height:1.45;color:#c9dcef}
+.seta{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#ffd94d;transition:transform .18s ease}
+.card:hover .seta{transform:translateX(3px)}
+.seta svg{width:17px;height:17px}
+.selo{position:absolute;top:13px;right:13px;font-size:10.5px;font-weight:900;letter-spacing:1.2px;padding:5px 9px;border-radius:999px}
+.destaque{background:linear-gradient(145deg,#ffd94d,#ffc400 58%,#f7b500);color:#061a33;border-color:rgba(255,255,255,.5);box-shadow:0 20px 44px rgba(255,196,0,.34)}
+.destaque::before{content:"";position:absolute;top:0;bottom:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:brilho 3.4s ease-in-out infinite}
+.destaque .icone{background:#061a33;color:#ffc400}
+.destaque .desc{color:#314b68;font-weight:600}
+.destaque .seta{background:#061a33;color:#ffc400}
+.destaque .selo{background:#061a33;color:#ffc400}
+.gratis{border-color:rgba(46,204,113,.55)}
+.gratis .icone{background:rgba(46,204,113,.18);color:#3ee08a}
+.gratis .selo{background:#2ecc71;color:#06351b}
+.premium{border-color:rgba(255,196,0,.55)}
+.preco{color:#ffc400}
+.redes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.redes .card{margin:0;padding:16px 14px;flex-direction:column;align-items:flex-start;gap:11px;min-height:126px}
+.redes .seta{position:absolute;right:13px;bottom:13px;width:29px;height:29px}
+.redes .titulo{font-size:16px}
+.redes .desc{font-size:12.8px;padding-right:24px}
+footer{color:#8fb0d1;font-size:13.5px;line-height:1.6;margin-top:36px}
+footer b{color:#ffd94d}
+#instalar-app{display:none;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;max-width:488px;margin:0 auto;background:linear-gradient(145deg,#ffd94d,#ffc400);color:#061a33;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.42);cursor:pointer;font-family:inherit}
+#instalar-app:active{transform:scale(.98)}
+@media(max-width:370px){.wrap{padding-left:14px;padding-right:14px}.card{gap:12px;padding:16px 14px}.icone{flex-basis:50px;width:50px;height:50px}.titulo{font-size:16.5px}.redes{grid-template-columns:1fr 1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#061a33"><link rel="apple-touch-icon" href="/icon-192.png"></head>
+</head>
 <body>
-<div class="wrap">
-<div class="logo">Q✓</div>
-<h1>Português em Questões</h1>
+<div class="bg" aria-hidden="true"></div>
+<main class="wrap">
+<header class="hero">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 10a40 40 0 1 0 22 73l18 10-6-19A40 40 0 0 0 50 10Z" fill="#fff"/><path d="m34 51 11 11 23-27" stroke="#061a33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1>Português em <span class="amarelo">Questões</span></h1>
 <p class="handle">@portugues.em.questoes</p>
-<p class="sub">Questão comentada todo dia para você gabaritar Língua Portuguesa em concurso, ENEM e vestibular.</p>
+<p class="sub">Questão comentada todo dia pra você <b>gabaritar Língua Portuguesa</b> em concurso, ENEM e vestibular.</p>
+<div class="provas"><span>Questões comentadas</span><span>App com XP</span><span>Material grátis</span></div>
+</header>
 
-<a class="btn hot" href="https://portugues-em-questoes-site.vercel.app/quiz.html">🎮 App Quiz Grátis<small>2 questões sem cadastro • 10 após cadastrar • XP e conquistas</small></a>
-<a class="btn" href="https://portugues-em-questoes-site.vercel.app/gratis.html">🎁 E-book Grátis: 10 Pegadinhas<small>Questões comentadas para não cair na armadilha da banca</small></a>
-<a class="btn" href="https://portugues-em-questoes-site.vercel.app/">🌐 Site Oficial Português em Questões<small>Cursos, e-books, app e materiais em um só lugar</small></a>
-<a class="btn" href="https://pay.kiwify.com.br/Beender">⭐ Plano Gabarite R$ 9,90/mês<small>Acesso total ao app de questões comentadas</small></a>
-<a class="btn" href="https://questoes-portugues.vercel.app/">📘 E-book 30 Questões que Mais Reprovam<small>Crase, colocação pronominal, conjunções e interpretação • R$ 19,90</small></a>
+<p class="secao">Comece grátis</p>
 
-<a class="btn" href="https://www.youtube.com/@portugues.em.questoes">▶️ Aulas e Shorts no YouTube<small>Crase, vírgula e questões comentadas toda semana</small></a>
+<a class="card destaque" href="https://portugues-em-questoes-site.vercel.app/quiz.html">
+<span class="selo">GRÁTIS</span>
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.8l.8 4A3 3 0 0 0 7.7 17l1.8-2h5l1.8 2a3 3 0 0 0 4.8-2.2l.8-4A4.7 4.7 0 0 0 17.3 5Z"/></svg></span>
+<span class="textos"><span class="titulo">App Quiz Grátis</span><span class="desc">2 questões sem cadastro, 10 após cadastrar. XP, conquistas e gabarito comentado.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
 
-<a class="btn" href="https://www.instagram.com/portugues.em.questoes/">📸 Instagram<small>Questão do dia, enquete e gabarito nos stories</small></a>
+<a class="card gratis" href="https://portugues-em-questoes-site.vercel.app/gratis.html">
+<span class="selo">GRÁTIS</span>
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></span>
+<span class="textos"><span class="titulo">E-book Grátis: 10 Pegadinhas</span><span class="desc">Questões comentadas pra não cair na armadilha da banca.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
 
-<a class="btn" href="https://www.tiktok.com/@portugues.em.questoes">🎵 TikTok<small>Questões rápidas para revisar em 1 minuto</small></a>
+<p class="secao">Acelere sua aprovação</p>
 
-<a class="btn" href="https://wa.me/5588992909975?text=Quero%20os%20materiais%20de%20Portugu%C3%AAs!">💬 Falar no WhatsApp<small>Tire dúvidas e consulte outros materiais</small></a>
+<a class="card premium" href="https://pay.kiwify.com.br/Beender">
+<span class="selo" style="background:#ffc400;color:#061a33">MAIS ACESSADO</span>
+<span class="icone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9 2.9-6Z"/></svg></span>
+<span class="textos"><span class="titulo">Plano Gabarite <span class="preco">R$ 9,90/mês</span></span><span class="desc">Acesso total ao app de questões comentadas, trilhas e ranking.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
 
-<footer>Português em Questões • Feito para concurseiros</footer>
+<a class="card" href="https://questoes-portugues.vercel.app/">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+<span class="textos"><span class="titulo">E-book 30 Questões que Mais Reprovam</span><span class="desc">Crase, colocação pronominal, conjunções e interpretação • <b class="preco">R$ 19,90</b></span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
+
+<a class="card" href="https://portugues-em-questoes-site.vercel.app/">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg></span>
+<span class="textos"><span class="titulo">Site Oficial Português em Questões</span><span class="desc">Cursos, e-books, app e materiais em um só lugar.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
+
+<p class="secao">Todo dia nas redes</p>
+<div class="redes">
+<a class="card" href="https://www.youtube.com/@portugues.em.questoes">
+<span class="icone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.46-5.58a2.9 2.9 0 0 0-2-2C18.75 4 12 4 12 4s-6.75 0-8.54.42a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.46 5.58a2.9 2.9 0 0 0 2 2C5.25 20 12 20 12 20s6.75 0 8.54-.42a2.9 2.9 0 0 0 2-2C23 15.85 23 12 23 12ZM9.75 15.5v-7L15.5 12l-5.75 3.5Z"/></svg></span>
+<span class="textos"><span class="titulo">YouTube</span><span class="desc">Aulas e Shorts de crase, vírgula e questões.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
+
+<a class="card" href="https://www.instagram.com/portugues.em.questoes/">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor" stroke="none"/></svg></span>
+<span class="textos"><span class="titulo">Instagram</span><span class="desc">Questão do dia, enquete e gabarito nos stories.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
+
+<a class="card" href="https://www.tiktok.com/@portugues.em.questoes">
+<span class="icone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.8a4.8 4.8 0 0 1-3.5-4.3V1h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V8.4a6.3 6.3 0 1 0 5.4 6.3V8.1a8 8 0 0 0 4.6 1.4V6.1c-.4 0-.8-.1-1.1-.3Z"/></svg></span>
+<span class="textos"><span class="titulo">TikTok</span><span class="desc">Questões rápidas pra revisar em 1 minuto.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
+
+<a class="card" href="https://wa.me/5588992909975?text=Quero%20os%20materiais%20de%20Portugu%C3%AAs!">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 8.5 7 7 8 5.8 9.5 5.5l1 2.5L9 9.5Z" fill="currentColor" stroke="none"/></svg></span>
+<span class="textos"><span class="titulo">WhatsApp</span><span class="desc">Tire dúvidas e consulte outros materiais.</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
 </div>
-<button id="instalar-app" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#ffc400;color:#061a33;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,.35)">📲 Instalar o app Português em Questões</button>
+
+<footer>Português em Questões • Feito para concurseiros<br><b>@portugues.em.questoes</b></footer>
+</main>
+<button id="instalar-app" type="button">Instalar o app Português em Questões</button>
 <script>
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('instalar-app').style.display='block';});
