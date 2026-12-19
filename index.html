@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Português em Questões | Links oficiais</title> <script>/* Instagram/Facebook Android: sai do webview sem clique extra. Use ?ficar=1 para permanecer nos links. */(function(){var ua=navigator.userAgent||'';if(!/Android/i.test(ua)||!/Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(ua))return;if(/[?&]ficar=1(?:&|$)/.test(location.search))return;var alvo='https://portugues-em-questoes-site.vercel.app/quiz.html';var intent='intent://portugues-em-questoes-site.vercel.app/quiz.html#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(alvo)+';end';window.__abrirAppIntent=intent;var tentativas=0;function disparar(){if(document.hidden||tentativas>=3)return;tentativas++;if(tentativas===2){var a=document.createElement('a');a.href=intent;a.style.display='none';(document.body||document.documentElement).appendChild(a);a.click();a.remove();}else{window.location.href=intent;}}setTimeout(disparar,50);setTimeout(disparar,900);setTimeout(disparar,2200);document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('a');b.href=intent;b.textContent='Abrindo no app instalado… toque aqui se não abrir';b.style.cssText='display:block;position:sticky;top:0;z-index:9999;background:#22c55e;color:#fff;font:700 16px system-ui,sans-serif;text-align:center;padding:14px 16px;text-decoration:none';document.body.insertBefore(b,document.body.firstChild);});})();</script>
+<title>Português em Questões | Links oficiais</title>
 <meta name="description" content="Questão comentada todo dia. App quiz grátis, e-book grátis, Plano Gabarite, aulas e materiais de Português para concursos, ENEM e vestibular.">
 <meta property="og:title" content="Português em Questões — Links oficiais">
 <meta property="og:description" content="Jogue o quiz grátis, baixe o e-book gratuito e gabarite Língua Portuguesa.">
@@ -63,6 +63,7 @@ h1 .amarelo{color:#ffc400}
 footer{color:#8fb0d1;font-size:13.5px;line-height:1.6;margin-top:36px}
 footer b{color:#ffd94d}
 #abrir-app{display:block;text-align:center;text-decoration:none;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;max-width:488px;margin:0 auto;background:linear-gradient(145deg,#ffd94d,#ffc400);color:#061a33;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.42);cursor:pointer;font-family:inherit}
+#abrir-app small{display:block;margin-top:3px;font-size:12px;font-weight:600;opacity:.75}
 #abrir-app:active{transform:scale(.98)}
 @media(max-width:370px){.wrap{padding-left:14px;padding-right:14px}.card{gap:12px;padding:16px 14px}.icone{flex-basis:50px;width:50px;height:50px}.titulo{font-size:16.5px}.redes{grid-template-columns:1fr 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -81,7 +82,7 @@ footer b{color:#ffd94d}
 
 <p class="secao">Comece grátis</p>
 
-<a class="card destaque" href="https://portugues-em-questoes-site.vercel.app/abrir.html">
+<a class="card destaque" data-quiz href="https://portugues-em-questoes-site.vercel.app/quiz.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=card_quiz">
 <span class="selo">GRÁTIS</span>
 <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.8l.8 4A3 3 0 0 0 7.7 17l1.8-2h5l1.8 2a3 3 0 0 0 4.8-2.2l.8-4A4.7 4.7 0 0 0 17.3 5Z"/></svg></span>
 <span class="textos"><span class="titulo">App Quiz Grátis</span><span class="desc">2 questões sem cadastro, 10 após cadastrar. XP, conquistas e gabarito comentado.</span></span>
@@ -157,7 +158,13 @@ footer b{color:#ffd94d}
 
 <footer>Português em Questões • Feito para concurseiros<br><b>@portugues.em.questoes</b></footer>
 </main>
-<a id="abrir-app" href="https://portugues-em-questoes-site.vercel.app/abrir.html">Abrir o app grátis</a>
+<a id="abrir-app" data-quiz href="https://portugues-em-questoes-site.vercel.app/quiz.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=botao_fixo">Abrir app grátis<small>abre no navegador, sem instalar nada</small></a>
+<script>
+/* Links https comuns: nada de deep link nem tentativa de abrir app externo.
+   Se esta página chegou com utm_* (ex.: anúncio), repassa essa origem ao quiz. */
+(function(){try{var q=new URLSearchParams(location.search),u=[];q.forEach(function(v,k){if(/^utm_/.test(k))u.push([k,v]);});if(!u.length)return;
+document.querySelectorAll('a[data-quiz]').forEach(function(a){var x=new URL(a.href);u.forEach(function(p){x.searchParams.set(p[0],p[1]);});a.href=x.toString();});}catch(e){}})();
+</script>
 <script>
 /* App oficial único: este domínio não é instalável. Limpa service workers antigos. */
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
