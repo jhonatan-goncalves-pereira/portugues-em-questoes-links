@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Português em Questões | Links oficiais</title>
-<script>/* Só marca o sistema para o CSS: nenhum redirecionamento. */(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className+=' is-ios';})();</script>
+<script>/* Só marca o sistema para o CSS e para o botão do app: nenhum redirecionamento. */(function(){var u=navigator.userAgent||'',d=document.documentElement;if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.className+=' is-ios';else if(/Android/i.test(u))d.className+=' is-android';})();</script>
 <meta name="description" content="Questão comentada todo dia. App quiz grátis, e-book grátis, Plano Gabarite, aulas e materiais de Português para concursos, ENEM e vestibular.">
 <meta property="og:title" content="Português em Questões — Links oficiais">
 <meta property="og:description" content="Jogue o quiz grátis, baixe o e-book gratuito e gabarite Língua Portuguesa.">
@@ -17,7 +17,7 @@ html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:#061a33}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(720px 460px at 85% -8%,rgba(255,196,0,.28),transparent 60%),radial-gradient(640px 520px at -15% 22%,rgba(38,110,200,.45),transparent 62%),linear-gradient(180deg,#061a33 0%,#0b2a52 55%,#061a33 100%)}
 .bg::after{content:"Q";position:absolute;right:-38px;top:34px;font-size:300px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);transform:rotate(10deg)}
-.wrap{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));text-align:center}
 @keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes brilho{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
@@ -44,38 +44,33 @@ h1 .amarelo{color:#ffc400}
 .seta{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#ffd94d;transition:transform .18s ease}
 .card:hover .seta{transform:translateX(3px)}
 .seta svg{width:17px;height:17px}
-.selo{position:absolute;top:13px;right:13px;font-size:10.5px;font-weight:900;letter-spacing:1.2px;padding:5px 9px;border-radius:999px}
 .destaque{background:linear-gradient(145deg,#ffd94d,#ffc400 58%,#f7b500);color:#061a33;border-color:rgba(255,255,255,.5);box-shadow:0 20px 44px rgba(255,196,0,.34)}
 .destaque::before{content:"";position:absolute;top:0;bottom:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:brilho 3.4s ease-in-out infinite}
 .destaque .icone{background:#061a33;color:#ffc400}
 .destaque .desc{color:#314b68;font-weight:600}
 .destaque .seta{background:#061a33;color:#ffc400}
-.destaque .selo{background:#061a33;color:#ffc400}
 .gratis{border-color:rgba(46,204,113,.55)}
 .gratis .icone{background:rgba(46,204,113,.18);color:#3ee08a}
-.gratis .selo{background:#2ecc71;color:#06351b}
-.android{min-height:84px;background:linear-gradient(160deg,#0b2a52,#061a33);border:1.5px solid rgba(255,196,0,.75);box-shadow:0 16px 34px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.08)}
-.android .icone{background:#ffc400;color:#061a33}
-.android .titulo{color:#ffd94d}
-.android .desc{color:#cfe2f6}
-.android .seta{background:#ffc400;color:#061a33}
-.so-ios{display:none}
-.is-ios .android{display:none}
-.is-ios .so-ios{display:block}
-.dica-ios{text-align:left;font-size:13.5px;line-height:1.5;color:#cfe2f6;background:rgba(255,255,255,.06);border:1px dashed rgba(255,196,0,.45);border-radius:16px;padding:12px 14px;margin:12px 0}
-.dica-ios b{color:#ffd94d}
 .premium{border-color:rgba(255,196,0,.55)}
-.preco{color:#ffc400}
+.preco{color:#ffc400;white-space:nowrap}
+.app-plat{display:none}
+.textos .app-pc,.seta .app-pc{display:block}
+.is-android .app-pc,.is-ios .app-pc{display:none!important}
+.is-android .app-android,.is-ios .app-ios{display:block}
+.passos-ios{text-align:left;background:linear-gradient(160deg,#0b2a52,#061a33);border:1.5px solid rgba(255,196,0,.7);border-radius:20px;padding:16px 16px 14px;margin:0 0 12px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.passos-ios[hidden]{display:none}
+.passos-ios h2{font-size:16px;color:#ffd94d;margin-bottom:8px}
+.passos-ios ol{padding-left:20px;color:#dbe7f5;font-size:14px;line-height:1.55}
+.passos-ios li{margin:4px 0}
+.passos-ios b{color:#fff}
+.passos-ios a{display:block;margin-top:12px;text-align:center;text-decoration:none;background:linear-gradient(145deg,#ffd94d,#ffc400);color:#061a33;font-weight:900;font-size:16px;border-radius:14px;padding:14px}
 .redes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .redes .card{margin:0;padding:16px 14px;flex-direction:column;align-items:flex-start;gap:11px;min-height:126px}
-.redes .seta{position:absolute;right:13px;bottom:13px;width:29px;height:29px}
+.redes .seta{position:absolute;right:14px;top:30px;width:29px;height:29px}
 .redes .titulo{font-size:16px}
-.redes .desc{font-size:12.8px;padding-right:24px}
+.redes .desc{font-size:12.8px}
 footer{color:#8fb0d1;font-size:13.5px;line-height:1.6;margin-top:36px}
 footer b{color:#ffd94d}
-#abrir-app{display:block;text-align:center;text-decoration:none;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;max-width:488px;margin:0 auto;background:linear-gradient(145deg,#ffd94d,#ffc400);color:#061a33;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:900;box-shadow:0 16px 38px rgba(0,0,0,.42);cursor:pointer;font-family:inherit}
-#abrir-app small{display:block;margin-top:3px;font-size:12px;font-weight:600;opacity:.75}
-#abrir-app:active{transform:scale(.98)}
 @media(max-width:370px){.wrap{padding-left:14px;padding-right:14px}.card{gap:12px;padding:16px 14px}.icone{flex-basis:50px;width:50px;height:50px}.titulo{font-size:16.5px}.redes{grid-template-columns:1fr 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -93,22 +88,28 @@ footer b{color:#ffd94d}
 
 <p class="secao">Comece grátis</p>
 
-<a class="card destaque" data-quiz href="https://portugues-em-questoes-site.vercel.app/quiz.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=card_quiz">
-<span class="selo">GRÁTIS</span>
+<a class="card destaque" id="app" data-utm href="https://portugues-em-questoes-site.vercel.app/quiz.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=card_quiz" data-android="https://portugues-em-questoes-site.vercel.app/instalar.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=baixar_android">
 <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.8l.8 4A3 3 0 0 0 7.7 17l1.8-2h5l1.8 2a3 3 0 0 0 4.8-2.2l.8-4A4.7 4.7 0 0 0 17.3 5Z"/></svg></span>
-<span class="textos"><span class="titulo">App Quiz Grátis</span><span class="desc">2 questões sem cadastro, 10 após cadastrar. XP, conquistas e gabarito comentado.</span></span>
-<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+<span class="textos"><span class="titulo">App Quiz Grátis</span><span class="desc app-plat app-pc">2 questões sem cadastro, 10 após cadastrar. XP, conquistas e gabarito comentado.</span><span class="desc app-plat app-android">Baixe o app para Android · 1,0 MB · Android 7.0+</span><span class="desc app-plat app-ios">Instale no iPhone em 3 passos, direto na Tela de Início.</span></span>
+<span class="seta"><svg class="app-plat app-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><svg class="app-plat app-android app-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span>
 </a>
-
-<a class="card android" data-utm id="baixar-android" href="https://portugues-em-questoes-site.vercel.app/instalar.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=baixar_android">
-<span class="icone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg></span>
-<span class="textos"><span class="titulo">Baixar app Android</span><span class="desc">1,0 MB · Android 7.0+</span></span>
-<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span>
-</a>
-<p class="dica-ios so-ios" id="dica-ios">No iPhone o app roda no navegador. Para deixar um atalho: abra no <b>Safari</b>, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>
+<div class="passos-ios" id="passos-ios" hidden>
+<h2>Instalar no iPhone</h2>
+<ol>
+<li>Toque em <b>Abrir o app</b> aqui embaixo.</li>
+<li>Se estiver no Instagram, toque em <b>•••</b> e em <b>Abrir no navegador externo</b>.</li>
+<li>No Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</li>
+</ol>
+<a id="abrir-ios" data-utm href="https://portugues-em-questoes-site.vercel.app/quiz.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=card_quiz">Abrir o app</a>
+</div>
+<script>
+/* Botão único do app. Android: página de instalação do APK. iPhone: mostra os passos da Tela de Início sem sair da página. Computador: quiz. Só troca o href ou mostra o painel. */
+(function(){var a=document.getElementById('app'),c=document.documentElement.className,p=document.getElementById('passos-ios');
+if(/\bis-android\b/.test(c))a.href=a.getAttribute('data-android');
+else if(/\bis-ios\b/.test(c)){a.setAttribute('aria-controls','passos-ios');a.setAttribute('aria-expanded','false');a.addEventListener('click',function(e){e.preventDefault();var abrir=p.hidden;p.hidden=!abrir;a.setAttribute('aria-expanded',String(abrir));if(abrir)p.scrollIntoView({behavior:'smooth',block:'nearest'});});}})();
+</script>
 
 <a target="_blank" rel="noopener" class="card gratis" href="https://portugues-em-questoes-site.vercel.app/gratis.html">
-<span class="selo">GRÁTIS</span>
 <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></span>
 <span class="textos"><span class="titulo">E-book Grátis: 10 Pegadinhas</span><span class="desc">Questões comentadas pra não cair na armadilha da banca.</span></span>
 <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
@@ -135,7 +136,6 @@ footer b{color:#ffd94d}
 </a>
 
 <a target="_blank" rel="noopener" class="card" href="https://pay.kiwify.com.br/od69RjR">
-<span class="selo" style="background:#ffc400;color:#061a33">MAIS COMPLETO</span>
 <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
 <span class="textos"><span class="titulo">Premium Plus</span><span class="desc">Tudo do Completo + Revisão Final + quiz de 12 questões • <b class="preco">R$ 97,90</b></span></span>
 <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
@@ -176,12 +176,11 @@ footer b{color:#ffd94d}
 
 <footer>Português em Questões • Feito para concurseiros<br><b>@portugues.em.questoes</b></footer>
 </main>
-<a id="abrir-app" data-quiz href="https://portugues-em-questoes-site.vercel.app/quiz.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=botao_fixo">Abrir app grátis<small>abre no navegador, sem instalar nada</small></a>
 <script>
 /* Links https comuns: nada de deep link nem tentativa de abrir app externo.
    Se esta página chegou com utm_* (ex.: anúncio), repassa essa origem ao quiz. */
 (function(){try{var q=new URLSearchParams(location.search),u=[];q.forEach(function(v,k){if(/^utm_/.test(k))u.push([k,v]);});if(!u.length)return;
-document.querySelectorAll('a[data-quiz],a[data-utm]').forEach(function(a){var x=new URL(a.href);u.forEach(function(p){x.searchParams.set(p[0],p[1]);});a.href=x.toString();});}catch(e){}})();
+document.querySelectorAll('a[data-utm]').forEach(function(a){var x=new URL(a.href);u.forEach(function(p){x.searchParams.set(p[0],p[1]);});a.href=x.toString();});}catch(e){}})();
 </script>
 <script>
 /* App oficial único: este domínio não é instalável. Limpa service workers antigos. */
