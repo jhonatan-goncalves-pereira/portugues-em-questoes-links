@@ -1,7 +1,8 @@
 /* Teste mobile/in-app da página de links.
    Uso: node tests/links-mobile.test.js [caminho/do/index.html]
    Garante: nenhum intent:// / scheme customizado, nenhum redirecionamento ou
-   diálogo automático, e "Abrir app grátis" indo direto ao quiz https com UTM. */
+   diálogo automático, "Abrir app grátis" indo direto ao quiz https com UTM,
+   "Baixar app Android" indo a instalar.html (escondido no iPhone) e a primeira tela preservada. */
 const { chromium, devices } = require('playwright');
 const http = require('http');
 const fs = require('fs');
@@ -11,16 +12,19 @@ const ROOT = path.resolve(__dirname, '..');
 const FILE = path.resolve(process.argv[2] || path.join(ROOT, 'index.html'));
 const QUIZ = 'https://portugues-em-questoes-site.vercel.app/quiz.html';
 const UTM_PADRAO = { utm_source: 'instagram', utm_medium: 'link_bio' };
+const INSTALAR = 'https://portugues-em-questoes-site.vercel.app/instalar.html';
 
 const UA = {
   igAndroid: 'Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP1A.240305.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.82 Mobile Safari/537.36 Instagram 330.0.0.40.92 Android (34/14; 420dpi; 1080x2400; Google/google; Pixel 8; shiba; shiba; pt_BR; 597306160)',
   igIOS: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.29.91 (iPhone15,2; iOS 17_5; pt_BR; pt; scale=3.00; 1179x2556; 598326520)',
 };
 const CENARIOS = [
-  { nome: 'Instagram in-app Android', ctx: { ...devices['Pixel 7'], userAgent: UA.igAndroid } },
-  { nome: 'Instagram in-app iOS', ctx: { ...devices['iPhone 14'], userAgent: UA.igIOS } },
-  { nome: 'Chrome Android', ctx: devices['Pixel 7'] },
-  { nome: 'Safari iOS', ctx: devices['iPhone 14'] },
+  { nome: 'Instagram in-app Android', ios: false, ctx: { ...devices['Pixel 7'], userAgent: UA.igAndroid } },
+  { nome: 'Instagram in-app iOS', ios: true, ctx: { ...devices['iPhone 14'], userAgent: UA.igIOS } },
+  { nome: 'Chrome Android', ios: false, ctx: devices['Pixel 7'] },
+  { nome: 'Chrome Android tela pequena', ios: false, ctx: devices['Galaxy S9+'] },
+  { nome: 'Safari iOS', ios: true, ctx: devices['iPhone 14'] },
+  { nome: 'Safari iOS tela pequena', ios: true, ctx: devices['iPhone SE'] },
 ];
 // Demais links: devem continuar exatamente estes (https comuns).
 const OUTROS = [
@@ -93,6 +97,43 @@ async function rodar(browserType, cen, base) {
   }
   check(/Abrir app grátis/.test(await page.textContent('#abrir-app')), 'botão fixo diz "Abrir app grátis"');
 
+  // Primeira tela: botão fixo inteiro na tela e card do quiz começando acima dele.
+  const vh = await page.evaluate(() => innerHeight);
+  const fixo = await page.locator('#abrir-app').boundingBox();
+  const quiz = await page.locator('a.card.destaque').boundingBox();
+  check(fixo && fixo.y >= 0 && fixo.y + fixo.height <= vh, `"Abrir app grátis" inteiro na primeira tela (${Math.round(fixo.y)}–${Math.round(fixo.y + fixo.height)} de ${vh}px)`);
+  // O card Android/dica iPhone não pode mover o fixo nem o quiz (medido com e sem eles).
+  const semNovo = await page.evaluate(() => {
+    const els = [document.getElementById('baixar-android'), document.getElementById('dica-ios')];
+    const antes = els.map(e => e.style.cssText); els.forEach(e => { e.style.cssText = 'display:none!important'; });
+    const r = { q: document.querySelector('a.card.destaque').getBoundingClientRect().top, f: document.getElementById('abrir-app').getBoundingClientRect().top };
+    els.forEach((e, i) => { e.style.cssText = antes[i]; }); return r;
+  });
+  check(Math.abs(semNovo.q - quiz.y) < 1 && Math.abs(semNovo.f - fixo.y) < 1, `botão novo não desloca quiz nem botão fixo (quiz ${Math.round(quiz.y)}px, igual sem ele)`);
+  if (vh >= 600) check(quiz.y + 60 <= fixo.y, `card do quiz aparece na primeira tela (topo ${Math.round(quiz.y)}px)`);
+  check(hrefs.length === OUTROS.length + 3, `total de links = ${OUTROS.length} antigos + 2 do quiz + 1 Android (${hrefs.length})`);
+
+  const android = page.locator('#baixar-android');
+  const dica = page.locator('#dica-ios');
+  const ua = new URL(await android.getAttribute('href'));
+  check(ua.origin + ua.pathname === INSTALAR && ua.searchParams.get('utm_source') === 'instagram' && ua.searchParams.get('utm_medium') === 'link_bio' && ua.searchParams.get('utm_content') === 'baixar_android',
+    'botão Android → ' + ua.href);
+  check(!(await android.getAttribute('target')), 'botão Android na mesma aba (sem target)');
+  if (cen.ios) {
+    check(!(await android.isVisible()), 'iPhone: botão de APK escondido');
+    check(await dica.isVisible(), 'iPhone: dica "Adicionar à Tela de Início" visível');
+  } else {
+    check(await android.isVisible() && !(await dica.isVisible()), 'Android: botão visível e sem dica de iPhone');
+    const bb = await android.boundingBox();
+    check(bb.height >= 72 && bb.width >= 0.8 * cen.ctx.viewport.width, `Android: alvo de toque grande (${Math.round(bb.width)}×${Math.round(bb.height)}px)`);
+    check(/Baixar app Android/.test(await android.textContent()) && /1,0 MB/.test(await android.textContent()) && /Android 7\.0\+/.test(await android.textContent()), 'Android: texto com tamanho e versão mínima');
+    const a0 = externos.length;
+    await Promise.all([page.waitForURL(u => u.href.startsWith(INSTALAR), { timeout: 5000 }), android.click()]);
+    check(externos.length - a0 === 1 && externos[a0] === ua.href && page.url() === ua.href, 'clique em "Baixar app Android": uma requisição, direto em instalar.html com UTM');
+    check(dialogos.length === 0 && popups.length === 0, 'nenhum diálogo/popup no clique Android');
+    await page.goto(base + '/', { waitUntil: 'load' });
+  }
+
   // Clique real no botão fixo: navega direto para o quiz, sem diálogo/interstitial.
   const antes = externos.length;
   await Promise.all([page.waitForURL(u => u.href.startsWith(QUIZ), { timeout: 5000 }), page.click('#abrir-app')]);
@@ -108,6 +149,9 @@ async function rodar(browserType, cen, base) {
   const d2 = new URL(page.url());
   check(d2.searchParams.get('utm_source') === 'meta_ads' && d2.searchParams.get('utm_medium') === 'paid' && d2.searchParams.get('utm_campaign') === 'teste',
     'UTM de entrada (anúncio) repassada: ' + d2.search);
+  const ua2 = new URL(await page.goBack().then(() => page.getAttribute('#baixar-android', 'href')));
+  check(ua2.searchParams.get('utm_source') === 'meta_ads' && ua2.searchParams.get('utm_campaign') === 'teste' && ua2.searchParams.get('utm_content') === 'baixar_android',
+    'UTM de entrada repassada ao botão Android: ' + ua2.search);
 
   await browser.close();
 }
