@@ -86,6 +86,7 @@ async function rodar(browserType, cen, base) {
   check(dialogos.length === 0 && popups.length === 0, 'nenhum diálogo/popup automático');
   check(!(await page.locator('text=Abrindo no app instalado').count()), 'sem faixa "Abrindo no app instalado"');
 
+  check(!/play store/i.test(html) && !/play store/i.test(await page.textContent('body')), 'nenhuma menção a "Play Store" na página');
   for (const h of OUTROS) check(hrefs.includes(h), 'link mantido: ' + h);
 
   // Botões do quiz apontam para o quiz https com UTM padrão.
@@ -126,7 +127,7 @@ async function rodar(browserType, cen, base) {
     check(await android.isVisible() && !(await dica.isVisible()), 'Android: botão visível e sem dica de iPhone');
     const bb = await android.boundingBox();
     check(bb.height >= 72 && bb.width >= 0.8 * cen.ctx.viewport.width, `Android: alvo de toque grande (${Math.round(bb.width)}×${Math.round(bb.height)}px)`);
-    check(/Baixar app Android/.test(await android.textContent()) && /1,0 MB/.test(await android.textContent()) && /Android 7\.0\+/.test(await android.textContent()), 'Android: texto com tamanho e versão mínima');
+    check((await android.locator('.titulo').textContent()).trim() === 'Baixar app Android' && (await android.locator('.desc').textContent()).trim() === '1,0 MB · Android 7.0+', 'Android: copy "Baixar app Android · 1,0 MB · Android 7.0+"');
     const a0 = externos.length;
     await Promise.all([page.waitForURL(u => u.href.startsWith(INSTALAR), { timeout: 5000 }), android.click()]);
     check(externos.length - a0 === 1 && externos[a0] === ua.href && page.url() === ua.href, 'clique em "Baixar app Android": uma requisição, direto em instalar.html com UTM');
