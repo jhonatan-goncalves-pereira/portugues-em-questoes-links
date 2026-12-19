@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Português em Questões | Links oficiais</title>
+<script>/* Só marca o sistema para o CSS: nenhum redirecionamento. */(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className+=' is-ios';})();</script>
 <meta name="description" content="Questão comentada todo dia. App quiz grátis, e-book grátis, Plano Gabarite, aulas e materiais de Português para concursos, ENEM e vestibular.">
 <meta property="og:title" content="Português em Questões — Links oficiais">
 <meta property="og:description" content="Jogue o quiz grátis, baixe o e-book gratuito e gabarite Língua Portuguesa.">
@@ -53,6 +54,16 @@ h1 .amarelo{color:#ffc400}
 .gratis{border-color:rgba(46,204,113,.55)}
 .gratis .icone{background:rgba(46,204,113,.18);color:#3ee08a}
 .gratis .selo{background:#2ecc71;color:#06351b}
+.android{min-height:84px;background:linear-gradient(160deg,#0b2a52,#061a33);border:1.5px solid rgba(255,196,0,.75);box-shadow:0 16px 34px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.08)}
+.android .icone{background:#ffc400;color:#061a33}
+.android .titulo{color:#ffd94d}
+.android .desc{color:#cfe2f6}
+.android .seta{background:#ffc400;color:#061a33}
+.so-ios{display:none}
+.is-ios .android{display:none}
+.is-ios .so-ios{display:block}
+.dica-ios{text-align:left;font-size:13.5px;line-height:1.5;color:#cfe2f6;background:rgba(255,255,255,.06);border:1px dashed rgba(255,196,0,.45);border-radius:16px;padding:12px 14px;margin:12px 0}
+.dica-ios b{color:#ffd94d}
 .premium{border-color:rgba(255,196,0,.55)}
 .preco{color:#ffc400}
 .redes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -88,6 +99,13 @@ footer b{color:#ffd94d}
 <span class="textos"><span class="titulo">App Quiz Grátis</span><span class="desc">2 questões sem cadastro, 10 após cadastrar. XP, conquistas e gabarito comentado.</span></span>
 <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
 </a>
+
+<a class="card android" data-utm id="baixar-android" href="https://portugues-em-questoes-site.vercel.app/instalar.html?utm_source=instagram&amp;utm_medium=link_bio&amp;utm_content=baixar_android">
+<span class="icone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg></span>
+<span class="textos"><span class="titulo">Baixar app Android</span><span class="desc">1,0 MB · Android 7.0+ · fora da Play Store por enquanto</span></span>
+<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span>
+</a>
+<p class="dica-ios so-ios" id="dica-ios">No iPhone o app roda no navegador. Para deixar um atalho: abra no <b>Safari</b>, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>
 
 <a target="_blank" rel="noopener" class="card gratis" href="https://portugues-em-questoes-site.vercel.app/gratis.html">
 <span class="selo">GRÁTIS</span>
@@ -163,7 +181,7 @@ footer b{color:#ffd94d}
 /* Links https comuns: nada de deep link nem tentativa de abrir app externo.
    Se esta página chegou com utm_* (ex.: anúncio), repassa essa origem ao quiz. */
 (function(){try{var q=new URLSearchParams(location.search),u=[];q.forEach(function(v,k){if(/^utm_/.test(k))u.push([k,v]);});if(!u.length)return;
-document.querySelectorAll('a[data-quiz]').forEach(function(a){var x=new URL(a.href);u.forEach(function(p){x.searchParams.set(p[0],p[1]);});a.href=x.toString();});}catch(e){}})();
+document.querySelectorAll('a[data-quiz],a[data-utm]').forEach(function(a){var x=new URL(a.href);u.forEach(function(p){x.searchParams.set(p[0],p[1]);});a.href=x.toString();});}catch(e){}})();
 </script>
 <script>
 /* App oficial único: este domínio não é instalável. Limpa service workers antigos. */
