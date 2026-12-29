@@ -31,11 +31,7 @@ const CENARIOS = [
 ];
 // Demais links: devem continuar exatamente estes (https comuns).
 const OUTROS = [
-  'https://portugues-em-questoes-site.vercel.app/gratis.html',
-  'https://pay.kiwify.com.br/Beender',
   'https://portugues-em-questoes-site.vercel.app/e-book.html',
-  'https://pay.kiwify.com.br/JFRpmyz',
-  'https://pay.kiwify.com.br/od69RjR',
   'https://portugues-em-questoes-site.vercel.app/',
   'https://www.youtube.com/@portugues.em.questoes',
   'https://www.instagram.com/portugues.em.questoes/',
